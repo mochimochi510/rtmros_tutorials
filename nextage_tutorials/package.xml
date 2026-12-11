@@ -9,9 +9,15 @@
 
   <buildtool_depend>catkin</buildtool_depend>
 
+  <depend>roscpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>hardware_interface</depend>
+  <depend>controller_manager</depend>
+  <depend>ros_control_boilerplate</depend>
+  <depend>nextage_description</depend>
+
   <exec_depend>pr2eus</exec_depend>
   <exec_depend>euscollada</exec_depend>
-  <exec_depend>nextage_description</exec_depend>
   <exec_depend>robotiq_ft_sensor</exec_depend>
   <exec_depend>usb_cam</exec_depend>
   <exec_depend>dynamixel_detachable_hand</exec_depend>

@@ -1,0 +1,22 @@
+joint_states_topic: /joint_states
+joint_commands_topic: /admittance/joint_commands
+
+state_timeout: 0.25
+startup_state_timeout: 10.0
+
+joints:
+  - CHEST_JOINT0
+  - HEAD_JOINT0
+  - HEAD_JOINT1
+  - RARM_JOINT0
+  - RARM_JOINT1
+  - RARM_JOINT2
+  - RARM_JOINT3
+  - RARM_JOINT4
+  - RARM_JOINT5
+  - LARM_JOINT0
+  - LARM_JOINT1
+  - LARM_JOINT2
+  - LARM_JOINT3
+  - LARM_JOINT4
+  - LARM_JOINT5

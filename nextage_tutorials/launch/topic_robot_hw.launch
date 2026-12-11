@@ -1,0 +1,19 @@
+<launch>
+  <group ns="admittance">
+    <param name="generic_hw_control_loop/loop_hz"
+           type="double"
+           value="100.0" />
+
+    <param name="generic_hw_control_loop/cycle_time_error_threshold"
+           type="double"
+           value="0.01" />
+
+    <node pkg="nextage_tutorials"
+          type="topic_robot_hw_node"
+          name="topic_robot_hw"
+          output="screen">
+      <rosparam command="load"
+                file="$(find nextage_tutorials)/config/topic_robot_hw.yaml" />
+    </node>
+  </group>
+</launch>

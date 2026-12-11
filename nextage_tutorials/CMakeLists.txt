@@ -1,10 +1,33 @@
 cmake_minimum_required(VERSION 3.0.2)
 project(nextage_tutorials)
 
-find_package(catkin REQUIRED
-  nextage_description)
+find_package(catkin REQUIRED COMPONENTS
+  nextage_description
+  roscpp
+  sensor_msgs
+  hardware_interface
+  controller_manager
+  ros_control_boilerplate
+)
 
 catkin_package()
+add_executable(topic_robot_hw_node
+  src/topic_robot_hw.cpp
+  src/topic_robot_hw_node.cpp
+)
+
+target_include_directories(topic_robot_hw_node PRIVATE
+  include
+  ${catkin_INCLUDE_DIRS}
+)
+
+add_dependencies(topic_robot_hw_node
+  ${catkin_EXPORTED_TARGETS}
+)
+
+target_link_libraries(topic_robot_hw_node
+  ${catkin_LIBRARIES}
+)
 
 if(EXISTS ${nextage_description_PREFIX}/share/nextage_description/urdf/NextageOpen.urdf)
   set(nextage_urdf ${nextage_description_PREFIX}/share/nextage_description/urdf/NextageOpen.urdf)
@@ -38,6 +61,9 @@ endif()
 #############
 ## Install ##
 #############
+install(TARGETS topic_robot_hw_node
+  RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)
 file(GLOB_RECURSE SCRIPTS_FILES *.py)
 catkin_install_python(
   PROGRAMS ${SCRIPTS_FILES}
