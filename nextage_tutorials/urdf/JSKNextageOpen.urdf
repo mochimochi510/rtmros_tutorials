@@ -634,4 +634,18 @@
 		<child link="RARM_NEJINEJI_Link" />
 		<origin xyz="0.03634 -0.03631 -0.01197" rpy="-1.570796 0 1.570796" />
 	</joint>
+	<link name="LARM_FTSENSOR_SENSOR_Link" />
+	<link name="RARM_FTSENSOR_SENSOR_Link" />
+
+	<joint name="LARM_FTSENSOR_TO_FTSENSOR_SENSOR" type="fixed">
+		<parent link="LARM_FTSENSOR_Link" />
+		<child link="LARM_FTSENSOR_SENSOR_Link" />
+		<origin xyz="0 0 0" rpy="0 3.141593 0" />
+	</joint>
+
+	<joint name="RARM_FTSENSOR_TO_FTSENSOR_SENSOR" type="fixed">
+		<parent link="RARM_FTSENSOR_Link" />
+		<child link="RARM_FTSENSOR_SENSOR_Link" />
+		<origin xyz="0 0 0" rpy="0 3.141593 0" />
+	</joint>
 </robot>
