@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="arm" default="rarm"/>
+  <arg name="ft_namespace" default="$(eval 'left_ft' if arg('arm') == 'larm' else 'right_ft')"/>
+  <arg name="frame" default="$(eval arg('arm').upper() + '_FTSENSOR_SENSOR_Link')"/>
+  <arg name="input_topic" default="/$(arg ft_namespace)/$(arg ft_namespace)/force_torque"/>
+  <arg name="output_topic" default="/ft_calibration/$(arg arm)/compensated"/>
+  <arg name="sensor_frame" default="$(arg frame)"/>
+  <arg name="base_frame" default="WAIST"/>
+  <arg name="joint_states_topic" default="/joint_states"/>
+  <arg name="action_name" default="/fullbody_controller/follow_joint_trajectory_action"/>
+  <arg name="candidate_file" default="$(env HOME)/.ros/nextage/$(arg arm)_ft_payload.candidate.yaml"/>
+  <arg name="verify_only" default="false"/>
+  <arg name="calibration_input" value="$(arg candidate_file)" if="$(arg verify_only)"/>
+  <arg name="calibration_input" value="" unless="$(arg verify_only)"/>
+  <arg name="install_file" default=""/>
+  <arg name="known_payload_mass_kg" default="0.0"/>
+  <arg name="poses_file" default="$(find nextage_tutorials)/config/ft_calibration_poses.yaml"/>
+  <arg name="urdf_file" default="$(find nextage_tutorials)/urdf/JSKNextageOpen.urdf"/>
+  <arg name="move_duration" default="5.0"/>
+  <arg name="settle_time" default="4.0"/>
+  <arg name="sample_count" default="200"/>
+  <arg name="sample_window_s" default="1.5"/>
+  <arg name="wrench_sign" default="-1.0"/>
+  <arg name="force_std_limit" default="0.30"/>
+  <arg name="torque_std_limit" default="0.02"/>
+  <arg name="max_force_rms" default="0.3"/>
+  <arg name="max_torque_rms" default="0.03"/>
+
+  <node pkg="nextage_tutorials" type="ft_payload_identification.py"
+        name="$(arg arm)_ft_identification" output="screen">
+    <param name="arm" value="$(arg arm)"/>
+    <param name="input_topic" value="$(arg input_topic)"/>
+    <param name="output_topic" value="$(arg output_topic)"/>
+    <param name="sensor_frame" value="$(arg sensor_frame)"/>
+    <param name="base_frame" value="$(arg base_frame)"/>
+    <param name="joint_states_topic" value="$(arg joint_states_topic)"/>
+    <param name="output_file" value="$(arg candidate_file)"/>
+    <param name="load_file" value="$(arg calibration_input)" type="str"/>
+    <param name="sample_count" value="$(arg sample_count)"/>
+    <param name="sample_window_s" value="$(arg sample_window_s)"/>
+    <param name="wrench_sign" value="$(arg wrench_sign)"/>
+    <param name="force_std_limit" value="$(arg force_std_limit)"/>
+    <param name="torque_std_limit" value="$(arg torque_std_limit)"/>
+    <param name="max_force_rms" value="$(arg max_force_rms)"/>
+    <param name="max_torque_rms" value="$(arg max_torque_rms)"/>
+  </node>
+  <node pkg="nextage_tutorials" type="ft_calibration_motion.py"
+        name="$(arg arm)_ft_calibration_motion" output="screen">
+    <param name="arm" value="$(arg arm)"/>
+    <param name="action_name" value="$(arg action_name)"/>
+    <param name="joint_states_topic" value="$(arg joint_states_topic)"/>
+    <param name="identification_node" value="/$(arg arm)_ft_identification"/>
+    <param name="poses_file" value="$(arg poses_file)"/>
+    <param name="urdf_file" value="$(arg urdf_file)"/>
+    <param name="move_duration" value="$(arg move_duration)"/>
+    <param name="settle_time" value="$(arg settle_time)"/>
+    <param name="verify_only" value="$(arg verify_only)"/>
+    <param name="candidate_file" value="$(arg candidate_file)"/>
+    <param name="install_file" value="$(arg install_file)" type="str"/>
+    <param name="compensated_topic" value="$(arg output_topic)"/>
+    <param name="sensor_frame" value="$(arg sensor_frame)"/>
+    <param name="base_frame" value="$(arg base_frame)"/>
+    <param name="known_payload_mass_kg" value="$(arg known_payload_mass_kg)"/>
+  </node>
+</launch>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="left_calibration_file" default="$(env HOME)/.ros/nextage/larm_ft_payload.yaml" />
+  <arg name="right_calibration_file" default="$(env HOME)/.ros/nextage/rarm_ft_payload.yaml" />
+  <arg name="left_input_topic" default="/left_ft/left_ft/force_torque" />
+  <arg name="right_input_topic" default="/right_ft/right_ft/force_torque" />
+  <arg name="left_reverse_vertical_force" default="true" />
+  <arg name="right_reverse_vertical_force" default="true" />
+
+  <node pkg="nextage_tutorials" type="detect_admittance_sensors.py"
+        name="admittance_sensor_detection" output="screen">
+    <param name="left_calibration_file" value="$(arg left_calibration_file)" />
+    <param name="right_calibration_file" value="$(arg right_calibration_file)" />
+    <param name="left_input_topic" value="$(arg left_input_topic)" />
+    <param name="right_input_topic" value="$(arg right_input_topic)" />
+    <param name="left_reverse_vertical_force" value="$(arg left_reverse_vertical_force)" />
+    <param name="right_reverse_vertical_force" value="$(arg right_reverse_vertical_force)" />
+  </node>
+</launch>

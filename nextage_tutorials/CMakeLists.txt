@@ -10,6 +10,7 @@ find_package(catkin REQUIRED COMPONENTS
   ros_control_boilerplate
 )
 
+catkin_python_setup()
 catkin_package()
 add_executable(topic_robot_hw_node
   src/topic_robot_hw.cpp
@@ -64,7 +65,7 @@ endif()
 install(TARGETS topic_robot_hw_node
   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
-file(GLOB_RECURSE SCRIPTS_FILES *.py)
+file(GLOB_RECURSE SCRIPTS_FILES scripts/*.py)
 catkin_install_python(
   PROGRAMS ${SCRIPTS_FILES}
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/scripts

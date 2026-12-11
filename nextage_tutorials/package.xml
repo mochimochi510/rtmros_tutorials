@@ -21,6 +21,18 @@
   <exec_depend>robotiq_ft_sensor</exec_depend>
   <exec_depend>usb_cam</exec_depend>
   <exec_depend>dynamixel_detachable_hand</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>rosgraph</exec_depend>
+  <exec_depend>roslaunch</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>actionlib</exec_depend>
+  <exec_depend>actionlib_msgs</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
   <!--<exec_depend>gravity_compensation</exec_depend>-->
   <!--<exec_depend>nextage_gazebo</exec_depend>-->
 
