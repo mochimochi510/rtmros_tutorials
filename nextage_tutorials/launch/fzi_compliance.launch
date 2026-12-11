@@ -1,0 +1,20 @@
+<launch>
+  <arg name="robot_description_file"
+       default="$(find nextage_tutorials)/urdf/JSKNextageOpen.urdf" />
+
+  <group ns="admittance">
+    <param name="robot_description"
+           textfile="$(arg robot_description_file)" />
+
+    <rosparam command="load"
+              file="$(find nextage_tutorials)/config/fzi_compliance.yaml" />
+
+    <node pkg="controller_manager"
+          type="spawner"
+          name="fzi_controller_spawner"
+          args="--stopped rarm_cartesian_compliance_controller"
+          output="screen" />
+  </group>
+
+  <include file="$(find nextage_tutorials)/launch/topic_robot_hw.launch" />
+</launch>

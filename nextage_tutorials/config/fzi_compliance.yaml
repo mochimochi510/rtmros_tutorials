@@ -1,0 +1,56 @@
+# Frames, joints and stiffness match Michi-Tsubaki/rtmros_tutorials ros2
+# at 4735a0000e350e7867d21791ce91aa9c71530cec.
+# Solver and PD gains are FZI-specific starting values, not ROS2 equivalents.
+# This configuration has not been validated on the physical robot.
+rarm_cartesian_compliance_controller:
+  type: position_controllers/CartesianComplianceController
+
+  robot_base_link: CHEST_JOINT0_Link
+  end_effector_link: RARM_FTSENSOR_SENSOR_Link
+  ft_sensor_ref_link: RARM_FTSENSOR_SENSOR_Link
+  compliance_ref_link: RARM_FTSENSOR_SENSOR_Link
+
+  joints:
+    - RARM_JOINT0
+    - RARM_JOINT1
+    - RARM_JOINT2
+    - RARM_JOINT3
+    - RARM_JOINT4
+    - RARM_JOINT5
+
+  target_frame_topic: target_frame
+  hand_frame_control: true
+  ik_solver: forward_dynamics
+
+  stiffness:
+    trans_x: 200.0
+    trans_y: 200.0
+    trans_z: 200.0
+    rot_x: 20.0
+    rot_y: 20.0
+    rot_z: 20.0
+
+  solver:
+    error_scale: 0.1
+    iterations: 10
+    publish_state_feedback: true
+
+  pd_gains:
+    trans_x: {p: 0.05, d: 0.0}
+    trans_y: {p: 0.05, d: 0.0}
+    trans_z: {p: 0.05, d: 0.0}
+    rot_x: {p: 1.5, d: 0.0}
+    rot_y: {p: 1.5, d: 0.0}
+    rot_z: {p: 1.5, d: 0.0}
+
+  # Disable internal payload compensation for mock or externally compensated input.
+  gravity:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+
+  tool:
+    mass: 0.0
+    com_x: 0.0
+    com_y: 0.0
+    com_z: 0.0

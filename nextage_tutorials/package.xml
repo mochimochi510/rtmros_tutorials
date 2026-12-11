@@ -21,6 +21,7 @@
   <exec_depend>robotiq_ft_sensor</exec_depend>
   <exec_depend>usb_cam</exec_depend>
   <exec_depend>dynamixel_detachable_hand</exec_depend>
+  <exec_depend>cartesian_compliance_controller</exec_depend>
   <exec_depend>rospy</exec_depend>
   <exec_depend>rosgraph</exec_depend>
   <exec_depend>roslaunch</exec_depend>
