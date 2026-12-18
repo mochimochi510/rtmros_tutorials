@@ -69,6 +69,7 @@ class PayloadIdentification:
             rospy.loginfo(f'Loaded payload compensation from {p["load_file"]}')
         self.last_valid_wrench = 0.0
         self.lock = RLock()
+        self.stopping = False
         self.publisher = rospy.Publisher(p['output_topic'], WrenchStamped, queue_size=10)
         self.joint_subscription = rospy.Subscriber(
             p['joint_states_topic'], JointState, self.on_joints, queue_size=5)
@@ -79,6 +80,13 @@ class PayloadIdentification:
         self.solve_service = rospy.Service('~solve', Trigger, self.solve)
         self.timeout_timer = rospy.Timer(rospy.Duration(0.1), self.timeout)
         self.pending_timer = rospy.Timer(rospy.Duration(0.01), self.process_pending)
+        rospy.on_shutdown(self.shutdown)
+
+    def shutdown(self):
+        with self.lock:
+            self.stopping = True
+            self.pending_timer.shutdown()
+            self.timeout_timer.shutdown()
 
     def on_joints(self, msg):
         with self.lock:
@@ -142,6 +150,8 @@ class PayloadIdentification:
 
     def process_pending(self, event):
         with self.lock:
+            if self.stopping:
+                return
             while self.pending_wrenches:
                 if self.process_wrench(self.pending_wrenches[0]) is False:
                     break
