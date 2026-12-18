@@ -1,6 +1,9 @@
 <launch>
   <arg name="robot_description_file"
        default="$(find nextage_tutorials)/urdf/JSKNextageOpen.urdf" />
+  <arg name="rarm_ft_sensor_topic"
+       default="/right_ft/force_torque_compensated" />
+  <arg name="start_adapter" default="false" />
 
   <group ns="admittance">
     <param name="robot_description"
@@ -16,5 +19,14 @@
           output="screen" />
   </group>
 
-  <include file="$(find nextage_tutorials)/launch/topic_robot_hw.launch" />
+  <node if="$(arg start_adapter)" pkg="nextage_tutorials"
+        type="admittance_topic_adapter.py" name="admittance_transport"
+        output="screen">
+    <rosparam param="arms">[rarm]</rosparam>
+    <remap from="/right_ft/force_torque_compensated" to="$(arg rarm_ft_sensor_topic)" />
+  </node>
+
+  <include file="$(find nextage_tutorials)/launch/topic_robot_hw.launch">
+    <arg name="rarm_ft_sensor_topic" value="$(arg rarm_ft_sensor_topic)" />
+  </include>
 </launch>

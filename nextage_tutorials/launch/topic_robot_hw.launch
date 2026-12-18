@@ -1,4 +1,7 @@
 <launch>
+  <arg name="rarm_ft_sensor_topic"
+       default="/admittance/rarm_cartesian_compliance_controller/ft_sensor_wrench" />
+
   <group ns="admittance">
     <param name="generic_hw_control_loop/loop_hz"
            type="double"
@@ -12,6 +15,8 @@
           type="topic_robot_hw_node"
           name="topic_robot_hw"
           output="screen">
+      <remap from="rarm_cartesian_compliance_controller/ft_sensor_wrench"
+             to="$(arg rarm_ft_sensor_topic)" />
       <rosparam command="load"
                 file="$(find nextage_tutorials)/config/topic_robot_hw.yaml" />
     </node>
