@@ -1,0 +1,12 @@
+<launch>
+  <node pkg="tf2_ros" type="static_transform_publisher" name="rarm_ft_mount_tf"
+        args="-0.018499991 0 -0.000000006
+              -0.270598088 0.653281498 0.270597906 -0.653281511
+              RARM_JOINT5_Link RARM_FTSENSOR_SENSOR_Link" />
+
+  <node pkg="tf2_ros" type="static_transform_publisher" name="larm_ft_mount_tf"
+        args="-0.018499991 0 -0.000000006
+              0.270598088 0.653281498 -0.270597906 -0.653281511
+              LARM_JOINT5_Link LARM_FTSENSOR_SENSOR_Link" />
+
+</launch>

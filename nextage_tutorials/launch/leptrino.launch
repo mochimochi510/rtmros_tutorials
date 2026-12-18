@@ -1,4 +1,8 @@
 <launch>
+  <arg name="publish_sensor_tf" default="false" />
+
+  <include if="$(arg publish_sensor_tf)"
+           file="$(find nextage_tutorials)/launch/ft_sensor_frames.launch" />
 
   <group ns="right_ft">
     <node pkg="leptrino_force_torque" type="leptrino_force_torque" name="right_ft" output="screen">
