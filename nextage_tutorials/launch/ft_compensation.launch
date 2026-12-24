@@ -4,8 +4,8 @@
   <arg name="right_calibration_file" default="$(env HOME)/.ros/nextage/rarm_ft_payload.yaml" />
   <arg name="left_input_topic" default="/left_ft/left_ft/force_torque" />
   <arg name="right_input_topic" default="/right_ft/right_ft/force_torque" />
-  <arg name="left_reverse_vertical_force" default="true" />
-  <arg name="right_reverse_vertical_force" default="true" />
+  <arg name="left_reverse_vertical_force" default="false" />
+  <arg name="right_reverse_vertical_force" default="false" />
 
   <node pkg="nextage_tutorials" type="detect_admittance_sensors.py"
         name="admittance_sensor_detection" output="screen">

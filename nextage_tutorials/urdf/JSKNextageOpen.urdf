@@ -640,12 +640,12 @@
 	<joint name="LARM_FTSENSOR_TO_FTSENSOR_SENSOR" type="fixed">
 		<parent link="LARM_FTSENSOR_Link" />
 		<child link="LARM_FTSENSOR_SENSOR_Link" />
-		<origin xyz="0 0 0" rpy="0 3.141593 0" />
+		<origin xyz="0 0 0" rpy="3.141593 0 0" />
 	</joint>
 
 	<joint name="RARM_FTSENSOR_TO_FTSENSOR_SENSOR" type="fixed">
 		<parent link="RARM_FTSENSOR_Link" />
 		<child link="RARM_FTSENSOR_SENSOR_Link" />
-		<origin xyz="0 0 0" rpy="0 3.141593 0" />
+		<origin xyz="0 0 0" rpy="3.141593 0 0" />
 	</joint>
 </robot>

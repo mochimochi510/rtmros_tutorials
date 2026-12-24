@@ -733,7 +733,7 @@
        (progn (send LARM_FTSENSOR_SENSOR_Link_lk :weight 0.0) (setq (LARM_FTSENSOR_SENSOR_Link_lk . acentroid) #f(0 0 0)) (send LARM_FTSENSOR_SENSOR_Link_lk :inertia-tensor #2f((0 0 0)(0 0 0)(0 0 0))))
        ;; global coordinates for LARM_FTSENSOR_SENSOR_Link_lk
        (let ((world-cds (make-coords :pos #f(-95.499991 87.942226 -209.699187)
-                                     :rot (quaternion2matrix #f(0.653282 -0.270598 -0.653282 0.270598)))))
+                                     :rot (quaternion2matrix #f(0.270598 0.653282 -0.270598 -0.653281)))))
          (send LARM_FTSENSOR_SENSOR_Link_lk :transform world-cds)))
 
      ;; link: RARM_FTSENSOR_SENSOR_Link_lk
@@ -747,7 +747,7 @@
        (progn (send RARM_FTSENSOR_SENSOR_Link_lk :weight 0.0) (setq (RARM_FTSENSOR_SENSOR_Link_lk . acentroid) #f(0 0 0)) (send RARM_FTSENSOR_SENSOR_Link_lk :inertia-tensor #2f((0 0 0)(0 0 0)(0 0 0))))
        ;; global coordinates for RARM_FTSENSOR_SENSOR_Link_lk
        (let ((world-cds (make-coords :pos #f(-95.499991 -87.942226 -209.699187)
-                                     :rot (quaternion2matrix #f(0.653282 0.270598 -0.653282 -0.270598)))))
+                                     :rot (quaternion2matrix #f(-0.270598 0.653282 0.270598 -0.653281)))))
          (send RARM_FTSENSOR_SENSOR_Link_lk :transform world-cds)))
 
      (send WAIST_lk :assoc CHEST_JOINT0_Link_lk)

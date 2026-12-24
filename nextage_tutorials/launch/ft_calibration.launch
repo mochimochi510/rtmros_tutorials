@@ -21,7 +21,7 @@
   <arg name="settle_time" default="4.0"/>
   <arg name="sample_count" default="200"/>
   <arg name="sample_window_s" default="1.5"/>
-  <arg name="wrench_sign" default="-1.0"/>
+  <arg name="wrench_sign" default="1.0"/>
   <arg name="force_std_limit" default="0.30"/>
   <arg name="torque_std_limit" default="0.02"/>
   <arg name="max_force_rms" default="0.3"/>

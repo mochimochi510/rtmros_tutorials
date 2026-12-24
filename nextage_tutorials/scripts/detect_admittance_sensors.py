@@ -31,7 +31,7 @@ def main():
             'base_frame': 'WAIST',
             'output_file': path,
             'load_file': path,
-            'reverse_vertical_force': rospy.get_param(f'~{side}_reverse_vertical_force', True),
+            'reverse_vertical_force': rospy.get_param(f'~{side}_reverse_vertical_force', False),
         }
     if not arms:
         return
