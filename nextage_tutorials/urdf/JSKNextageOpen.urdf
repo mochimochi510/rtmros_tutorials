@@ -393,7 +393,7 @@
 	</link>
 	<link name="RARM_NEXTAGE_TO_FTSENSOR_Link">
 		<visual>
-			<origin xyz="0.055 0.055 0" rpy="0 0 3.141593" />
+			<origin xyz="0 0 0" rpy="0 0 0" />
 			<geometry>
 				<mesh filename="package://nextage_tutorials/meshes/RARM_NEXTAGE_TO_FTSENSOR.stl" scale="0.001 0.001 0.001" />
 			</geometry>
@@ -402,7 +402,7 @@
 			</material>
 		</visual>
 		<collision>
-			<origin xyz="0.055 0.055 0" rpy="0 0 3.141593" />
+			<origin xyz="0 0 0" rpy="0 0 0" />
 			<geometry>
 				<mesh filename="package://nextage_tutorials/meshes/RARM_NEXTAGE_TO_FTSENSOR.stl" scale="0.001 0.001 0.001" />
 			</geometry>
@@ -607,7 +607,7 @@
 	<joint name="LARM_NEXTAGE_TO_FTSENSOR_TO_FTSENSOR" type="fixed">
 		<parent link="LARM_NEXTAGE_TO_FTSENSOR_Link" />
 		<child link="LARM_FTSENSOR_Link" />
-		<origin xyz="0.0275 0.0275 -0.017" rpy="0 0 -0.785398" />
+		<origin xyz="0.0275 0.0275 -0.017" rpy="0 0 -0.523598776" />
 	</joint>
 	<joint name="LARM_FTSENSOR_TO_NEJINEJI" type="fixed">
 		<parent link="LARM_FTSENSOR_Link" />
@@ -627,7 +627,7 @@
 	<joint name="RARM_NEXTAGE_TO_FTSENSOR_TO_FTSENSOR" type="fixed">
 		<parent link="RARM_NEXTAGE_TO_FTSENSOR_Link" />
 		<child link="RARM_FTSENSOR_Link" />
-		<origin xyz="0.0275 0.0275 -0.017" rpy="0 0 0.785398" />
+		<origin xyz="0.0275 0.0275 -0.017" rpy="0 0 0.523598776" />
 	</joint>
 	<joint name="RARM_FTSENSOR_TO_NEJINEJI" type="fixed">
 		<parent link="RARM_FTSENSOR_Link" />
